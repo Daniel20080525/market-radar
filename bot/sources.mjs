@@ -10,7 +10,6 @@ snb|Swiss National Bank|https://www.snb.ch/public/en/rss/pressrel|o|97|en|
 rbi|Reserve Bank of India|https://rbi.org.in/pressreleases_rss.xml|o|97|en|
 bis|BIS|https://www.bis.org/doclist/all_pressrels.rss|o|96|en|
 sec|U.S. SEC|https://www.sec.gov/news/pressreleases.rss|o|97|en|
-sec8k|SEC EDGAR 8-K|https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&type=8-K&company=&dateb=&owner=include&count=100&output=atom|o|97|en|k
 cftc|U.S. CFTC|https://www.cftc.gov/RSS/RSSGP/rssgp.xml|o|97|en|
 un|UN News|https://news.un.org/feed/subscribe/en/news/all/rss.xml|o|92|en|g
 bbc|BBC Business|https://feeds.bbci.co.uk/news/business/rss.xml|m|88|en|
@@ -70,15 +69,12 @@ vne|VnExpress International|https://e.vnexpress.net/rss/business.rss|m|74|en|
 tuoi|Tuổi Trẻ|https://tuoitre.vn/rss/kinh-doanh.rss|m|74|vi|
 mw2|Moneyweb|https://www.moneyweb.co.za/feed/|f|74|en|
 bank|Bankier.pl|https://www.bankier.pl/rss/wiadomosci.xml|f|74|pl|
-eprav|Економічна правда|https://www.epravda.com.ua/rss/|m|74|uk|g
 nu|NU.nl Economie|https://www.nu.nl/rss/Economie|m|80|nl|
 pracha|ประชาชาติธุรกิจ|https://www.prachachat.net/feed|f|72|th|g
-ecomx|El Economista MX|https://www.eleconomista.com.mx/rss/mercados|f|76|es|
 ambito|Ámbito|https://www.ambito.com/rss/pages/economia.xml|f|72|es|
 bw|BusinessWorld PH|https://www.bworldonline.com/feed/|f|75|en|g
 dawn|Dawn Business|https://www.dawn.com/feeds/business|m|77|en|
 dstar|The Daily Star BD|https://www.thedailystar.net/business/rss.xml|m|75|en|
-star|The Star Malaysia|https://www.thestar.com.my/rss/Business|m|76|en|
 cbc|CBC Business|https://www.cbc.ca/webfeed/rss/rss-business|m|86|en|
 rnz|RNZ Business|https://www.rnz.co.nz/rss/business.xml|m|85|en|
 sna|سكاي نيوز عربية|https://www.skynewsarabia.com/rss/business.xml|m|76|ar|

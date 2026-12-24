@@ -22,7 +22,7 @@ jobs:
     env:
       SITE_URL: https://daniel20080525.github.io/market-radar
       HF_HOME: /home/runner/hf
-      TRANSLATE_SECONDS: ${{ github.event_name == 'schedule' && '110' || '240' }}
+      TRANSLATE_SECONDS: ${{ github.event_name == 'schedule' && '100' || '200' }}
     steps:
       - uses: actions/checkout@v4
       - name: 收集新聞
@@ -36,7 +36,7 @@ jobs:
           path: |
             /home/runner/hf
             ~/.cache/pip
-          key: nllb-ct2-v2
+          key: mt-v3
       - run: pip install -q 'ctranslate2>=4.6.2,<5' 'sentencepiece>=0.2,<0.3' 'huggingface_hub>=0.27,<1' opencc-python-reimplemented==0.1.7 'setuptools<80' || true
       - name: 翻譯標題
         run: python bot/translate.py
