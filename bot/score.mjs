@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 // 計算信任度、影響程度、相關商品，輸出網站資料
 import { readFileSync, writeFileSync, cpSync, mkdirSync, existsSync } from 'node:fs';
 import { DOMAINS } from './sources.mjs';
@@ -36,5 +37,9 @@ mkdirSync('dist/data/w', { recursive: true }); for (const [k, v] of Object.entri
 writeFileSync('dist/data/domains.json', JSON.stringify(DOMAINS));
 writeFileSync('dist/data/status.json', JSON.stringify({ u, count: res.length, health }));
 cpSync('site', 'dist', { recursive: true });
+// 檔名加版本號，更新後訪客不會拿到新舊混用的快取
+const V = createHash('sha1').update(['app.js', 'i18n.js', 'style.css', 'symbols.txt', 'index.html'].map(f => readFileSync('site/' + f)).join('')).digest('hex').slice(0, 8);
+writeFileSync('dist/index.html', readFileSync('site/index.html', 'utf8').replace('"app.js"', `"app.js?v=${V}"`).replace('"style.css"', `"style.css?v=${V}"`));
+writeFileSync('dist/app.js', readFileSync('site/app.js', 'utf8').replace("'./i18n.js'", `'./i18n.js?v=${V}'`).replace("'symbols.txt'", `'symbols.txt?v=${V}'`));
 const q = res.filter(x => u - x.f < 900).length, hi = res.filter(x => x.m >= 50).length; console.log(`輸出 ${res.length} 則，高影響 ${hi}，有佐證 ${res.filter(x => x.c).length}，本輪新 ${q}`);
 for (const x of [...res].sort((a, b) => b.m - a.m).slice(0, 14)) console.log(x.m, x.r + '%', x.s, '|', (ZH[x.i] || x.t).slice(0, 80), x.y.join(','));
