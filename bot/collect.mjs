@@ -82,7 +82,13 @@ async function twse() {   // 台灣證交所：上市公司每日重大訊息（
 }
 async function lists() {   // 可搜尋的股票名單（美股、台股），台股附官方收盤價
   mkdirSync('dist/data', { recursive: true });
-  try { const j = JSON.parse(await get('https://www.sec.gov/files/company_tickers_exchange.json', 30000)); const E = { Nasdaq: 'NASDAQ', NYSE: 'NYSE', CBOE: 'CBOE', OTC: 'OTC' }; writeFileSync('dist/data/us.json', JSON.stringify(j.data.filter(r => r[3]).map(r => [r[2], r[1], E[r[3]] || '']))); health.us = 'ok ' + j.data.length; } catch (e) { health.us = String(e.message); }
+  try {   // 那斯達克官方代號表，涵蓋美國所有交易所
+    const L = [], [n, o] = await Promise.all(['nasdaqlisted', 'otherlisted'].map(f => get(`https://www.nasdaqtrader.com/dynamic/SymDir/${f}.txt`, 30000)));
+    const nm = s => s.replace(/ - (Class [A-Z] )?(Common|Ordinary|American Depositary).*$/i, '').replace(/ (Common Stock|Ordinary Shares?|Common Shares).*$/i, '').slice(0, 60);
+    for (const l of n.split('\n').slice(1)) { const r = l.split('|'); if (r[1] && r[3] === 'N' && !/warrant|right|unit/i.test(r[1])) L.push([r[0], nm(r[1]), 'NASDAQ']); }
+    const X = { N: 'NYSE', A: 'AMEX', P: 'AMEX', Z: 'CBOE', V: '' }; for (const l of o.split('\n').slice(1)) { const r = l.split('|'); if (r[1] && r[6] === 'N' && !/warrant|right|unit|preferred|depositary shares? each/i.test(r[1])) L.push([r[0], nm(r[1]), X[r[2]] ?? '']); }
+    if (L.length < 3000) throw new Error('too short ' + L.length); writeFileSync('dist/data/us.json', JSON.stringify(L)); health.us = 'ok ' + L.length;
+  } catch (e) { health.us = String(e.message); }
   const tw = [];
   try { for (const r of JSON.parse(await get('https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL', 30000))) if (/^\d{4,6}[A-Z]?$/.test(r.Code)) tw.push([r.Code, r.Name, 'TWSE', r.ClosingPrice, r.Change, r.Date]); health.twse_list = 'ok ' + tw.length; } catch (e) { health.twse_list = String(e.message); }
   try { let n = 0; for (const r of JSON.parse(await get('https://www.tpex.org.tw/openapi/v1/tpex_mainboard_daily_close_quotes', 30000))) if (/^\d{4}$/.test(r.SecuritiesCompanyCode)) { tw.push([r.SecuritiesCompanyCode, r.CompanyName, 'TPEX', r.Close, (r.Change || '').trim(), r.Date]); n++; } health.tpex_list = 'ok ' + n; } catch (e) { health.tpex_list = String(e.message); }
