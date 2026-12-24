@@ -16,7 +16,7 @@ form{position:relative;padding-block:14px 12px}
 #sug button{display:flex;gap:10px;width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;text-align:start;align-items:baseline}
 #sug b{flex:none;min-width:5.2em}#sug span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#sug small{color:var(--mute)}#sug .on{background:var(--soft)}
 iframe{border:0;display:block;width:100%;background:var(--soft)}
-#tape{height:54px;border-block:1px solid var(--line)}
+#tape{height:74px;border-block:1px solid var(--line)}
 #sym{padding-top:18px}.sh{display:flex;justify-content:space-between;align-items:start;gap:12px}
 h2{font-size:30px;line-height:1.1;margin:0}#sc{margin:4px 0 0;color:var(--mute)}
 #star{font-size:22px;width:48px;padding:0;flex:none}#star[aria-pressed=true]{background:var(--sig);color:#111;border-color:var(--sig)}
