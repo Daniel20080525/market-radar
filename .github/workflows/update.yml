@@ -1,0 +1,49 @@
+name: 更新市場新聞
+on:
+  schedule:
+    - cron: '3-58/5 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    environment:
+      name: github-pages
+      url: ${{ steps.d.outputs.page_url }}
+    env:
+      SITE_URL: https://daniel20080525.github.io/market-radar
+      HF_HOME: /home/runner/hf
+      TRANSLATE_SECONDS: ${{ github.event_name == 'schedule' && '110' || '240' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: 收集新聞
+        run: node bot/collect.mjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 翻譯模型快取
+        uses: actions/cache@v4
+        with:
+          path: |
+            /home/runner/hf
+            ~/.cache/pip
+          key: nllb-ct2-v1
+      - run: pip install -q ctranslate2==4.5.0 sentencepiece==0.2.0 huggingface_hub==0.27.0 opencc-python-reimplemented==0.1.7 setuptools==75.6.0 || true
+      - name: 翻譯標題
+        run: python bot/translate.py
+      - name: 評分並產生網站
+        run: node bot/score.mjs
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - id: d
+        uses: actions/deploy-pages@v4

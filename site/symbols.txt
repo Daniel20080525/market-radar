@@ -1,0 +1,109 @@
+BTC|c|BINANCE:BTCUSDT|Bitcoin|比特幣|bitcoin,btc,比特币,ビットコイン,비트코인,биткоин,بيتكوين,bitcoins
+ETH|c|BINANCE:ETHUSDT|Ethereum|以太幣|ethereum,ether,以太坊,以太币,イーサリアム,이더리움
+SOL|c|BINANCE:SOLUSDT|Solana|索拉納|solana
+XRP|c|BINANCE:XRPUSDT|XRP|瑞波幣|xrp,ripple,瑞波,リップル,리플
+BNB|c|BINANCE:BNBUSDT|BNB|幣安幣|bnb,binance coin
+DOGE|c|BINANCE:DOGEUSDT|Dogecoin|狗狗幣|dogecoin,doge coin,狗狗币
+ADA|c|BINANCE:ADAUSDT|Cardano|艾達幣|cardano
+TRX|c|BINANCE:TRXUSDT|TRON|波場|tron network,波场
+AVAX|c|BINANCE:AVAXUSDT|Avalanche|雪崩幣|avalanche avax,avax
+LINK|c|BINANCE:LINKUSDT|Chainlink|Chainlink|chainlink
+SUI|c|BINANCE:SUIUSDT|Sui|Sui|sui network,sui token
+TON|c|BINANCE:TONUSDT|Toncoin|TON|toncoin
+LTC|c|BINANCE:LTCUSDT|Litecoin|萊特幣|litecoin,莱特币
+SHIB|c|BINANCE:SHIBUSDT|Shiba Inu|柴犬幣|shiba inu
+USDT|c|KRAKEN:USDTUSD|Tether|泰達幣|tether,usdt,泰达币
+USDC|c|KRAKEN:USDCUSD|USD Coin|USDC|usdc,circle internet
+XAU|m|OANDA:XAUUSD|Gold|黃金|gold price,gold prices,gold futures,spot gold,bullion,xauusd,xau,黄金,金价,金價,金価格,금값,золото,oro,ouro
+XAG|m|OANDA:XAGUSD|Silver|白銀|silver price,silver prices,spot silver,xagusd,白银,銀價,银价
+WTI|m|TVC:USOIL|WTI crude oil|西德州原油|crude,oil price,oil prices,wti,usoil,原油,油價,油价,opec,原油価格,유가,нефть,petróleo,pétrole
+BRENT|m|TVC:UKOIL|Brent crude oil|布蘭特原油|brent,布伦特,布蘭特
+NATGAS|m|CAPITALCOM:NATURALGAS|Natural gas|天然氣|natural gas,lng,天然气
+COPPER|m|CAPITALCOM:COPPER|Copper|銅|copper price,copper prices,銅價,铜价
+SPX|i|FOREXCOM:SPXUSD|S&P 500|標普500|s&p 500,s&p500,sp500,标普,標普,spx
+NDX|i|FOREXCOM:NSXUSD|Nasdaq 100|那斯達克|nasdaq,ustec,nas100,纳斯达克,纳指,那指,納斯達克
+DJI|i|FOREXCOM:DJI|Dow Jones|道瓊|dow jones,the dow,us30,道琼斯,道指,道瓊指數
+VIX|i|CAPITALCOM:VIX|VIX|恐慌指數|vix,volatility index,恐慌指数
+N225|i|OANDA:JP225USD|Nikkei 225|日經225|nikkei 225,nikkei index,日经,日經,日経平均
+HSI|i|OANDA:HK33HKD|Hang Seng|恆生指數|hang seng,恒生,港股
+CSI300|i|OANDA:CN50USD|China A50|中國A50|csi 300,shanghai composite,a股,上證,上证,沪深,滬深
+TAIEX|i|TVC:TWII|Taiwan Weighted|台灣加權指數|taiex,taiwan weighted,台股,加權指數,台指
+KOSPI|i|TVC:KOSPI|KOSPI|韓國綜合指數|kospi,코스피
+DAX|i|OANDA:DE30EUR|DAX|德國DAX|dax
+FTSE|i|OANDA:UK100GBP|FTSE 100|英國富時100|ftse 100,ftse
+SENSEX|i|BSE:SENSEX|Sensex|印度Sensex|sensex,nifty
+DXY|x|CAPITALCOM:DXY|US Dollar Index|美元指數|dollar index,dxy,美元指数,ドル指数
+US10Y|b|TVC:US10Y|US 10Y Treasury yield|美國10年期公債殖利率|treasury yield,treasury yields,10-year yield,美債,美债,公債殖利率
+EURUSD|x|OANDA:EURUSD|Euro / US Dollar|歐元/美元|eur/usd,eurusd,euro,歐元,欧元,ユーロ
+USDJPY|x|OANDA:USDJPY|US Dollar / Yen|美元/日圓|usd/jpy,usdjpy,yen,日圓,日元,日幣,円安,円高,엔화
+GBPUSD|x|OANDA:GBPUSD|Pound / US Dollar|英鎊/美元|gbp/usd,gbpusd,sterling,british pound,英鎊,英镑
+AUDUSD|x|OANDA:AUDUSD|Aussie / US Dollar|澳幣/美元|aud/usd,audusd,aussie dollar,australian dollar,澳幣,澳元
+USDCAD|x|OANDA:USDCAD|US Dollar / Canadian Dollar|美元/加幣|usd/cad,usdcad,canadian dollar,loonie,加幣,加元
+USDCHF|x|OANDA:USDCHF|US Dollar / Swiss Franc|美元/瑞郎|usd/chf,usdchf,swiss franc,瑞郎,瑞士法郎
+NZDUSD|x|OANDA:NZDUSD|Kiwi / US Dollar|紐幣/美元|nzd/usd,nzdusd,new zealand dollar,紐幣,纽元
+USDCNH|x|OANDA:USDCNH|US Dollar / Offshore Yuan|美元/人民幣|usd/cny,usdcnh,usdcny,yuan,renminbi,人民幣,人民币
+USDTWD|x|FX_IDC:USDTWD|US Dollar / Taiwan Dollar|美元/台幣|usd/twd,usdtwd,taiwan dollar,新台幣,台幣,新台币,台币
+USDKRW|x|FX_IDC:USDKRW|US Dollar / Won|美元/韓元|usd/krw,usdkrw,korean won,韓元,韩元,원화,환율
+USDINR|x|FX_IDC:USDINR|US Dollar / Rupee|美元/盧比|usd/inr,usdinr,rupee,盧比,卢比
+USDTRY|x|OANDA:USDTRY|US Dollar / Lira|美元/里拉|usd/try,usdtry,turkish lira,里拉,dolar/tl
+USDBRL|x|FX_IDC:USDBRL|US Dollar / Real|美元/巴西雷亞爾|usd/brl,usdbrl,brazilian real,雷亞爾,dólar
+USDMXN|x|OANDA:USDMXN|US Dollar / Mexican Peso|美元/墨西哥披索|usd/mxn,usdmxn,mexican peso
+USDRUB|x|FX_IDC:USDRUB|US Dollar / Ruble|美元/盧布|usd/rub,ruble,rouble,盧布,卢布,рубль
+AAPL|s|NASDAQ:AAPL|Apple|蘋果|apple inc,apple,iphone,苹果,蘋果公司,アップル,애플
+MSFT|s|NASDAQ:MSFT|Microsoft|微軟|microsoft,微软,マイクロソフト
+NVDA|s|NASDAQ:NVDA|NVIDIA|輝達|nvidia,英伟达,英偉達,エヌビディア,엔비디아
+GOOGL|s|NASDAQ:GOOGL|Alphabet (Google)|谷歌|alphabet,google,谷歌
+AMZN|s|NASDAQ:AMZN|Amazon|亞馬遜|amazon,亚马逊,亞馬遜
+META|s|NASDAQ:META|Meta|Meta 臉書|meta platforms,facebook,臉書,脸书
+TSLA|s|NASDAQ:TSLA|Tesla|特斯拉|tesla,elon musk,テスラ,테슬라
+AMD|s|NASDAQ:AMD|AMD|超微|advanced micro devices,amd,超微
+INTC|s|NASDAQ:INTC|Intel|英特爾|intel corp,intel,英特尔
+AVGO|s|NASDAQ:AVGO|Broadcom|博通|broadcom
+MU|s|NASDAQ:MU|Micron|美光|micron technology,micron,美光科技
+QCOM|s|NASDAQ:QCOM|Qualcomm|高通|qualcomm
+ARM|s|NASDAQ:ARM|Arm|安謀|arm holdings,安謀
+SMCI|s|NASDAQ:SMCI|Super Micro|美超微|super micro,supermicro
+ASML|s|NASDAQ:ASML|ASML|艾司摩爾|asml,阿斯麦
+PLTR|s|NASDAQ:PLTR|Palantir|Palantir|palantir
+ORCL|s|NYSE:ORCL|Oracle|甲骨文|oracle corp,oracle
+NFLX|s|NASDAQ:NFLX|Netflix|網飛|netflix,奈飞
+COIN|s|NASDAQ:COIN|Coinbase|Coinbase|coinbase
+MSTR|s|NASDAQ:MSTR|Strategy (MicroStrategy)|微策略|microstrategy,michael saylor,微策略
+JPM|s|NYSE:JPM|JPMorgan|摩根大通|jpmorgan,jp morgan,小摩
+GS|s|NYSE:GS|Goldman Sachs|高盛|goldman sachs,goldman
+BAC|s|NYSE:BAC|Bank of America|美國銀行|bank of america,bofa,美银,美銀
+BRKB|s|NYSE:BRK.B|Berkshire Hathaway|波克夏|berkshire hathaway,buffett,巴菲特
+V|s|NYSE:V|Visa|Visa|visa inc
+WMT|s|NYSE:WMT|Walmart|沃爾瑪|walmart,沃尔玛
+XOM|s|NYSE:XOM|Exxon Mobil|埃克森美孚|exxon
+BA|s|NYSE:BA|Boeing|波音|boeing
+LLY|s|NYSE:LLY|Eli Lilly|禮來|eli lilly,礼来
+NVO|s|NYSE:NVO|Novo Nordisk|諾和諾德|novo nordisk,诺和诺德
+DIS|s|NYSE:DIS|Disney|迪士尼|walt disney,disney
+BABA|s|NYSE:BABA|Alibaba|阿里巴巴|alibaba,阿里巴巴
+PDD|s|NASDAQ:PDD|PDD (Temu)|拼多多|pdd holdings,temu,拼多多
+TSM|s|NYSE:TSM|TSMC ADR|台積電 ADR|tsmc adr
+2330|t|TWSE:2330|TSMC|台積電|tsmc,taiwan semiconductor,台积电,台積
+2317|t|TWSE:2317|Hon Hai (Foxconn)|鴻海|foxconn,hon hai,鸿海,富士康
+2454|t|TWSE:2454|MediaTek|聯發科|mediatek,联发科
+2308|t|TWSE:2308|Delta Electronics|台達電|delta electronics,台達電
+2303|t|TWSE:2303|UMC|聯電|united microelectronics,聯電
+2382|t|TWSE:2382|Quanta|廣達|quanta computer,廣達
+2603|t|TWSE:2603|Evergreen Marine|長榮|evergreen marine,長榮海運
+0050|t|TWSE:0050|Yuanta Taiwan 50 ETF|元大台灣50|0050,元大台灣50
+0700|s|HKEX:700|Tencent|騰訊|tencent,腾讯,騰訊
+9988|s|HKEX:9988|Alibaba (HK)|阿里巴巴港股|
+1810|s|HKEX:1810|Xiaomi|小米|xiaomi,小米集團,小米集团
+1211|s|HKEX:1211|BYD|比亞迪|byd,比亚迪,比亞迪
+7203|s|TSE:7203|Toyota|豐田|toyota,トヨタ,豐田汽車,丰田
+6758|s|TSE:6758|Sony|索尼|sony group,ソニー
+9984|s|TSE:9984|SoftBank|軟銀|softbank,ソフトバンク,软银
+005930|s|KRX:005930|Samsung Electronics|三星電子|samsung electronics,samsung,삼성전자,三星电子
+000660|s|KRX:000660|SK hynix|SK海力士|sk hynix,하이닉스,海力士
+SAP|s|XETR:SAP|SAP|思愛普|sap se
+VOW3|s|XETR:VOW3|Volkswagen|福斯汽車|volkswagen,大众汽车
+MC|s|EURONEXT:MC|LVMH|LVMH|lvmh
+SHEL|s|LSE:SHEL|Shell|殼牌|shell plc,壳牌
+2222|s|TADAWUL:2222|Saudi Aramco|沙烏地阿美|aramco,阿美石油
+RELIANCE|s|NSE:RELIANCE|Reliance Industries|信實工業|reliance industries
+PETR4|s|BMFBOVESPA:PETR4|Petrobras|巴西石油|petrobras
