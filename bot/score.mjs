@@ -1,5 +1,6 @@
 // 計算信任度、影響程度、相關商品，輸出網站資料
 import { readFileSync, writeFileSync, cpSync, mkdirSync, existsSync } from 'node:fs';
+import { DOMAINS } from './sources.mjs';
 import { impact, tagSyms, trust, SYMS } from './lib.mjs';
 const { items, health } = JSON.parse(readFileSync('work/raw.json', 'utf8'));
 const tr = l => existsSync(`dist/data/tr/${l}.json`) ? JSON.parse(readFileSync(`dist/data/tr/${l}.json`, 'utf8')) : {};
@@ -9,7 +10,7 @@ for (const x of items) { x._e = x.l === 'en' ? x.t : EN[x.i] || ''; x._k = tok(x
 // 佐證：36 小時內、不同網域、標題夠像（跨語言用英文翻譯比）
 const inv = new Map(); items.forEach((x, n) => { if (x.k !== 's') for (const w of x._k) (inv.get(w) || inv.set(w, []).get(w)).push(n); });
 items.forEach((x, n) => {
-  const c = new Map(); for (const w of x._k) { const L = inv.get(w); if (L.length < 260 || L.length < items.length * .04) for (const m of L) if (m !== n) c.set(m, (c.get(m) || 0) + 1); }
+  const c = new Map(); for (const w of x._k) { const L = inv.get(w); if (!L) continue; if (L.length < 260 || L.length < items.length * .04) for (const m of L) if (m !== n) c.set(m, (c.get(m) || 0) + 1); }
   const ds = new Map(); for (const [m, k] of c) { const y = items[m]; if (k < 4 || y.d === x.d || y.s === x.s || Math.abs(y.p - x.p) > 129600) continue; const j = k / (x._k.size + y._k.size - k); if (j >= .42) ds.set(y.d, m); }
   x._o = ds.size; x._c = [...ds.values()].map(m => items[m].i).slice(0, 5);
 });
@@ -31,6 +32,7 @@ const L = res.filter(x => x.k !== 's' && x.r >= 40).map(x => ({ ...x, _e: E2.get
 by.ALL = L.filter(x => u - x.p < 43200).sort((a, b) => (b.m - (u - b.p) / 900) - (a.m - (u - a.p) / 900)).slice(0, 30).map(lite);
 for (const s of SYMS) by[s.id] = L.filter(x => x.y.includes(s.id)).slice(0, 12).map(lite);
 mkdirSync('dist/data/w', { recursive: true }); for (const [k, v] of Object.entries(by)) writeFileSync(`dist/data/w/${k}.json`, JSON.stringify({ u, n: v }));
+writeFileSync('dist/data/domains.json', JSON.stringify(DOMAINS));
 writeFileSync('dist/data/status.json', JSON.stringify({ u, count: res.length, health }));
 cpSync('site', 'dist', { recursive: true });
 const q = res.filter(x => u - x.f < 900).length, hi = res.filter(x => x.m >= 50).length; console.log(`輸出 ${res.length} 則，高影響 ${hi}，有佐證 ${res.filter(x => x.c).length}，本輪新 ${q}`);

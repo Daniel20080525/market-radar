@@ -36,8 +36,8 @@ jobs:
           path: |
             /home/runner/hf
             ~/.cache/pip
-          key: nllb-ct2-v1
-      - run: pip install -q ctranslate2==4.5.0 sentencepiece==0.2.0 huggingface_hub==0.27.0 opencc-python-reimplemented==0.1.7 setuptools==75.6.0 || true
+          key: nllb-ct2-v2
+      - run: pip install -q 'ctranslate2>=4.6.2,<5' 'sentencepiece>=0.2,<0.3' 'huggingface_hub>=0.27,<1' opencc-python-reimplemented==0.1.7 'setuptools<80' || true
       - name: 翻譯標題
         run: python bot/translate.py
       - name: 評分並產生網站

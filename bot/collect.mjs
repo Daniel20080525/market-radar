@@ -2,14 +2,14 @@
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { FEEDS, GDELT, MASTODON, DOMAINS } from './sources.mjs';
 import { hid, normUrl, impact, tagSyms } from './lib.mjs';
-const SITE = process.env.SITE_URL || '', UA = `MarketRadarBot/1.0 (+${SITE || 'https://github.com'}; Daniel20080525@users.noreply.github.com)`;
+const SITE = process.env.SITE_URL || '', UA = `MarketRadarBot/1.0 (+${SITE || 'https://github.com'}; Daniel20080525@users.noreply.github.com)`, SEC_UA = 'market-radar Daniel20080525@users.noreply.github.com';
 const now = Math.floor(Date.now() / 1000), KEEP = 72 * 3600, MAX = 3500, health = {};
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', ndash: '–', mdash: '—', lsquo: '‘', rsquo: '’', ldquo: '“', rdquo: '”', hellip: '…', eacute: 'é', euro: '€', pound: '£' };
 const dec = s => s.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1').replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16))).replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(+d)).replace(/&(\w+);/g, (m, n) => ENT[n] ?? m);
 const clean = s => dec(dec(s)).replace(/<[^>]*>/g, ' ').replace(/[\u0000-\u001f\u200b-\u200f\u202a-\u202e\ufeff]/g, ' ').replace(/\s+/g, ' ').trim();
 async function get(url, ms = 15000) {
-  const r = await fetch(url, { headers: { 'user-agent': UA, accept: 'application/rss+xml, application/atom+xml, application/xml, application/json, text/xml, */*;q=0.5' }, signal: AbortSignal.timeout(ms), redirect: 'follow' });
+  const r = await fetch(url, { headers: { 'user-agent': url.includes('sec.gov') ? SEC_UA : UA, accept: 'application/rss+xml, application/atom+xml, application/xml, application/json, text/xml, */*;q=0.5' }, signal: AbortSignal.timeout(ms), redirect: 'follow' });
   if (!r.ok) throw new Error('HTTP ' + r.status);
   const buf = new Uint8Array(await r.arrayBuffer()), head = new TextDecoder('latin1').decode(buf.slice(0, 200));
   const cs = (head.match(/encoding=["']([\w-]+)/i) || (r.headers.get('content-type') || '').match(/charset=([\w-]+)/i) || [])[1] || 'utf-8';
@@ -44,10 +44,11 @@ async function feed(f) {
 }
 const GL = { English: 'en', Chinese: 'zh', ChineseT: 'zh', Japanese: 'ja', Korean: 'ko', Spanish: 'es', Portuguese: 'pt', French: 'fr', German: 'de', Italian: 'it', Russian: 'ru', Ukrainian: 'uk', Polish: 'pl', Dutch: 'nl', Turkish: 'tr', Arabic: 'ar', Persian: 'fa', Hindi: 'hi', Bengali: 'bn', Urdu: 'ur', Indonesian: 'id', Malay: 'ms', Vietnamese: 'vi', Thai: 'th', Greek: 'el', Romanian: 'ro', Swedish: 'sv', Czech: 'cs', Hungarian: 'hu', Bulgarian: 'bg', Hebrew: 'he', Danish: 'da', Norwegian: 'no', Finnish: 'fi' };
 async function gdelt() {
-  let n = 0;
-  for (const q of GDELT) {
+  let n = 0; const r = Math.floor(now / 300);   // 每輪只查兩組，避免打擾對方伺服器
+  for (const q of [GDELT[r % 5], GDELT[(r + 2) % 5]]) {
     try {
-      const j = JSON.parse(await get('https://api.gdeltproject.org/api/v2/doc/doc?mode=artlist&format=json&maxrecords=120&timespan=1h&sort=datedesc&query=' + encodeURIComponent(q), 25000));
+      const go = u => get(u, 25000), U = 'https://api.gdeltproject.org/api/v2/doc/doc?mode=artlist&format=json&maxrecords=120&timespan=2h&sort=datedesc&query=' + encodeURIComponent(q);
+      const j = JSON.parse(await go(U).catch(async () => { await sleep(12000); return go(U); }));
       for (const a of j.articles || []) {
         const lang = GL[a.language]; if (!lang) continue; const t = clean(a.title || '').replace(/\s+([,.:;!?%])/g, '$1').replace(/(\d) ([.,]) (\d)/g, '$1$2$3');
         const im = impact(t); if (im.s < 14 && !tagSyms(t).length) continue;
@@ -56,7 +57,7 @@ async function gdelt() {
         push({ t, u: a.url, p: m ? Date.UTC(m[1], m[2] - 1, m[3], m[4], m[5], m[6]) / 1000 : 0 }, { lang, name: dm, kind: 'g', base: root ? DOMAINS[root] : 45 }); n++;
       }
     } catch (e) { health['gdelt:' + q.slice(1, 14)] = String(e.message || e).slice(0, 80); }
-    await sleep(5500);
+    await sleep(8000);
   }
   return n;
 }
