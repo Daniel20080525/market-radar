@@ -47,7 +47,7 @@ function row(x) {
   const a = el('a', 'ti', t); a.href = safe(x.u); a.target = '_blank'; a.rel = 'noopener noreferrer'; a.dir = 'auto';
   const m = el('div', 'me'); if (x.m >= 50) m.append(el('span', 'hi', T.high)); m.append(el('span', '', x.s), el('time', '', ago(x.p))); if (mt) m.append(el('span', '', T.mt));
   for (const s of (x.y || []).slice(0, 4)) { const o = syms.find(q => q.id === s); if (!o || cur?.id === s) continue; const c = el('button', '', lang.startsWith('zh') ? o.zh : o.id); c.type = 'button'; c.onclick = () => go(s); m.append(c); }
-  li.append(b, a, m); const tog = () => { open.has(x.i) ? open.delete(x.i) : open.add(x.i); li.replaceWith(row(x)); }; b.onclick = tog;
+  if (mt) a.append(Object.assign(el('span', 'og', x.t), { dir: 'auto' })); li.append(b, a, m); const tog = () => { open.has(x.i) ? open.delete(x.i) : open.add(x.i); li.replaceWith(row(x)); }; b.onclick = tog;
   if (open.has(x.i)) {
     const e = el('div', 'ex'); e.append(Object.assign(el('p', '', x.t), { dir: 'auto' })); const u = el('ul'); e.append(el('p', '', T.why)); for (const [k, v, n] of x.b) { const r = el('li'); r.append(el('span', '', T[k] + (n ? ` ×${n}` : '')), el('b', '', (k !== 'base' && v > 0 ? '+' : '') + v)); u.append(r); } e.append(u);
     for (const c of x.c || []) { const y = items.find(q => q.i === c); if (y) { const l = el('a', '', `${y.s}: ${title(y)[0]}`); l.href = safe(y.u); l.target = '_blank'; l.rel = 'noopener noreferrer'; const p = el('p'); p.append(l); e.append(p); } } li.append(e);

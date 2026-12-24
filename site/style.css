@@ -36,6 +36,7 @@ li.n{animation:n 4s}@keyframes n{from{background:var(--sig)}}
 .tr small{display:block;font-size:13px;line-height:1.25;font-weight:600;margin-top:5px}
 .r4{color:var(--t4)}.r3{color:var(--t3)}.r2{color:var(--t2)}.r1{color:var(--t1)}
 .ti{color:inherit;text-decoration:none;font-size:17.5px;line-height:1.4;font-weight:600;overflow-wrap:anywhere}.ti:hover{text-decoration:underline}
+.og{display:block;font-size:14px;font-weight:400;color:var(--mute);line-height:1.4;margin-top:2px}
 .me{font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:2px 10px;align-items:center}.me .hi{color:var(--hot);font-weight:700}
 .me button{min-height:30px;padding:0 8px;font-size:13px;color:var(--ink);background:var(--soft);border:0}
 .ex{grid-column:2;font-size:14.5px;background:var(--soft);padding:10px 14px;border-radius:4px;margin-top:8px}.ex p{margin:0 0 6px}.ex ul{margin:0;padding:0;list-style:none}.ex li{display:flex;justify-content:space-between;border:0;padding:2px 0;gap:12px}.ex a{color:inherit;overflow-wrap:anywhere}.ex b{font-variant-numeric:tabular-nums}
