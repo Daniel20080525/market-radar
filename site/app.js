@@ -13,7 +13,7 @@ const ago = s => { const d = Math.max(0, Date.now() / 1000 - s), f = new Intl.Re
 const lv = r => r >= 85 ? 4 : r >= 65 ? 3 : r >= 40 ? 2 : 1;
 const title = x => { const m = TR[x.i]; return m && m !== x.t ? [m, !(lang.startsWith('zh') && x.l === 'zh')] : [x.t, false]; };
 // ---- TradingView 內嵌（官方嵌入元件，放在隔離的框架裡）
-const tv = (w, o) => 'tv.html#' + encodeURIComponent(JSON.stringify({ w, o: { locale: tvLoc(), colorTheme: dark() ? 'dark' : 'light', isTransparent: false, ...o } }));
+const tv = (w, o) => `https://www.tradingview-widget.com/embed-widget/${w}/?locale=${tvLoc()}${o.symbol ? '&symbol=' + encodeURIComponent(o.symbol) : ''}#${encodeURIComponent(JSON.stringify({ colorTheme: dark() ? 'dark' : 'light', isTransparent: false, width: '100%', height: o.symbol ? 205 : 46, utm_source: location.hostname, utm_medium: 'widget', utm_campaign: w, 'page-uri': location.hostname + location.pathname, ...o }))}`;
 const setSrc = (f, u) => { if (f.dataset.u !== u) { f.dataset.u = u; const n = f.cloneNode(); n.dataset.u = u; n.src = u; f.replaceWith(n); } };
 function chrome() {
   document.documentElement.lang = { 'zh-TW': 'zh-Hant', 'zh-CN': 'zh-Hans' }[lang] || lang; document.documentElement.dir = RTL.has(lang) ? 'rtl' : 'ltr'; document.documentElement.dataset.ud = /^(zh|ja|ko)/.test(lang) ? 'east' : 'west';

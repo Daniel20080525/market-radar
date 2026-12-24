@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; connect-src 'self' https://data-api.binance.vision wss://data-stream.binance.vision https://api.gold-api.com https://api.gdeltproject.org; frame-src 'self' https://s.tradingview.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; connect-src 'self' https://data-api.binance.vision wss://data-stream.binance.vision https://api.gold-api.com https://api.gdeltproject.org; frame-src https://www.tradingview-widget.com https://s.tradingview.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>市場雷達</title>
 <meta name="description" content="全球市場新聞搜尋：股票、加密貨幣、外匯，每則都標示信任度與來源。">
@@ -24,12 +24,12 @@
   <input id="q" type="search" enterkeyhint="search" autocapitalize="off" spellcheck="false" aria-controls="sug" aria-autocomplete="list">
   <div id="sug" role="listbox" hidden></div>
 </form>
-<iframe id="tape" title="TradingView" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe>
+<iframe id="tape" title="TradingView" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe>
 <main>
   <section id="sym" hidden>
     <div class="sh"><div><h2 id="sn"></h2><p id="sc"></p></div><button id="star" type="button" aria-pressed="false">☆</button></div>
     <div id="px" hidden><b id="pv"></b><span id="pc"></span><small id="pt"></small></div>
-    <iframe id="si" title="報價" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe>
+    <iframe id="si" title="報價" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe>
     <iframe id="ch" title="走勢圖" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe>
     <p><a id="onx" target="_blank" rel="noopener noreferrer"></a></p>
   </section>

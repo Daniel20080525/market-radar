@@ -22,7 +22,7 @@ jobs:
     env:
       SITE_URL: https://daniel20080525.github.io/market-radar
       HF_HOME: /home/runner/hf
-      TRANSLATE_SECONDS: ${{ github.event_name == 'schedule' && '100' || '200' }}
+      TRANSLATE_SECONDS: ${{ github.event_name == 'schedule' && '100' || '45' }}
     steps:
       - uses: actions/checkout@v4
       - name: 收集新聞
