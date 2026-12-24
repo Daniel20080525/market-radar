@@ -31,7 +31,8 @@ const lite = x => ({ i: x.i, t: ZH[x.i] || x.t, o: x.t, e: x._e || x.t, u: x.u, 
 const L = res.filter(x => x.k !== 's' && x.r >= 40).map(x => ({ ...x, _e: E2.get(x.i)._e }));
 by.ALL = L.filter(x => u - x.p < 43200).sort((a, b) => (b.m - (u - b.p) / 900) - (a.m - (u - a.p) / 900)).slice(0, 30).map(lite);
 for (const s of SYMS) by[s.id] = L.filter(x => x.y.includes(s.id)).slice(0, 12).map(lite);
-mkdirSync('dist/data/w', { recursive: true }); for (const [k, v] of Object.entries(by)) writeFileSync(`dist/data/w/${k}.json`, JSON.stringify({ u, n: v }));
+const PX = existsSync('dist/data/px.json') ? JSON.parse(readFileSync('dist/data/px.json', 'utf8')) : {};
+mkdirSync('dist/data/w', { recursive: true }); for (const [k, v] of Object.entries(by)) { const h = PX[k]?.filter(p => u - p[0] < 86400), st = h && Math.max(1, Math.ceil(h.length / 48)); writeFileSync(`dist/data/w/${k}.json`, JSON.stringify({ u, ...(h?.length ? { h: h.filter((_, i) => (h.length - 1 - i) % st === 0) } : {}), n: v })); }
 writeFileSync('dist/data/domains.json', JSON.stringify(DOMAINS));
 writeFileSync('dist/data/status.json', JSON.stringify({ u, count: res.length, health }));
 cpSync('site', 'dist', { recursive: true });

@@ -21,7 +21,7 @@ function chrome() {
   $('tabs').replaceChildren(...['all', 'watch', 's', 'c', 'x', 'm', 'e'].map(k => { const b = el('button', '', T[k]); b.type = 'button'; b.setAttribute('aria-pressed', tab === k); b.onclick = () => { tab = k; shown = 40; chrome(); draw(); }; return b; }));
   $('sort').replaceChildren(...['newest', 'impact'].map(k => { const b = el('button', '', T[k]); b.type = 'button'; b.setAttribute('aria-pressed', sort === k); b.onclick = () => { sort = k; store.set('sort', k); chrome(); draw(); }; return b; }));
   $('min').value = min; $('mo').textContent = min + '%'; $('soc').checked = soc; fresh();
-  setSrc($('tape'), tv('ticker-tape', { symbols: [['OANDA:XAUUSD', 'XAU'], ['BINANCE:BTCUSDT', 'BTC'], ['BINANCE:ETHUSDT', 'ETH'], ['FOREXCOM:NSXUSD', 'NASDAQ 100'], ['FOREXCOM:SPXUSD', 'S&P 500'], ['NASDAQ:NVDA', 'NVDA'], ['FX_IDC:USDTWD', 'USD/TWD'], ['OANDA:USDJPY', 'USD/JPY'], ['OANDA:EURUSD', 'EUR/USD'], ['TVC:USOIL', 'WTI']].map(([a, b]) => ({ proName: a, title: b })), displayMode: 'compact', showSymbolLogo: false }));
+  $('tabs').hidden = !!cur; setSrc($('tape'), tv('ticker-tape', { symbols: [['OANDA:XAUUSD', 'XAU'], ['BINANCE:BTCUSDT', 'BTC'], ['BINANCE:ETHUSDT', 'ETH'], ['FOREXCOM:NSXUSD', 'NASDAQ 100'], ['FOREXCOM:SPXUSD', 'S&P 500'], ['NASDAQ:NVDA', 'NVDA'], ['FX_IDC:USDTWD', 'USD/TWD'], ['OANDA:USDJPY', 'USD/JPY'], ['OANDA:EURUSD', 'EUR/USD'], ['TVC:USOIL', 'WTI']].map(([a, b]) => ({ proName: a, title: b })), displayMode: 'compact', showSymbolLogo: false }));
 }
 const fresh = () => { if (upd) $('fresh').textContent = `${T.upd} ${ago(upd)}`; };
 async function setLang(l) { lang = l; T = I18N[l]; store.set('lang', l); chrome(); TR = await J(`data/tr/${l}.json`, { cache: 'no-cache' }).catch(() => ({})); draw(); if (cur) panel(); }
@@ -85,7 +85,7 @@ $('sf').onsubmit = async e => { e.preventDefault(); const v = $('q').value.trim(
 const hash = h => { history.pushState(null, '', h ? '#' + encodeURIComponent(h) : location.pathname + location.search); };
 function pick(o, quiet) { cur = o; text = ''; extra = []; shown = 40; closeS(); $('q').value = o.name; $('q').blur(); if (!quiet) hash(o.known ? o.id : o.tv); panel(); draw(); scrollTo(0, 0); world(o.known ? o.en : o.words[0]?.trim() || o.id); }
 function words(v, quiet) { cur = null; text = v; tab = 'all'; extra = []; shown = 40; $('sym').hidden = true; stop(); if (!quiet) hash('q:' + v); chrome(); draw(); world(v); }
-function reset(quiet) { cur = null; text = ''; extra = []; shown = 40; $('q').value = ''; $('sym').hidden = true; stop(); if (!quiet) hash(''); draw(); }
+function reset(quiet) { cur = null; text = ''; extra = []; shown = 40; $('q').value = ''; $('sym').hidden = true; $('tabs').hidden = false; stop(); if (!quiet) hash(''); draw(); }
 const go = id => { const s = syms.find(z => z.id === id); if (s) pick(known(s)); };
 async function route() { let h = ''; try { h = decodeURIComponent(location.hash.slice(1)); } catch { } if (!h) return reset(true); if (h.startsWith('q:')) { $('q').value = h.slice(2); return words(h.slice(2), true); } const s = syms.find(z => z.id === h.toUpperCase()); if (s) return pick(known(s), true); const r = await find(h.includes(':') ? h.split(':')[1] : h); const o = r.find(z => z.tv === h.toUpperCase()) || (h.includes(':') ? (await find(h))[0] : r[0]); if (o) pick(o, true); }
 $('home').onclick = e => { e.preventDefault(); tab = 'all'; reset(); chrome(); scrollTo(0, 0); }; addEventListener('popstate', route);
@@ -105,7 +105,7 @@ function stop() { if (sock) { sock.onclose = null; sock.close(); sock = null; } 
 const num = (v, d) => new Intl.NumberFormat(lang, { maximumFractionDigits: d ?? (v >= 1000 ? 2 : v >= 1 ? 4 : 8), minimumFractionDigits: v >= 1 ? 2 : 0 }).format(v);
 function price(v, chg, note, unit = 'USD') { $('px').hidden = false; $('pv').textContent = num(v) + ' ' + unit; $('pc').textContent = chg == null || isNaN(chg) ? '' : (chg >= 0 ? '▲ +' : '▼ ') + chg.toFixed(2) + '%'; $('pc').className = chg >= 0 ? 'up' : 'down'; $('pt').textContent = note; }
 function panel() {
-  const o = cur; stop(); $('sym').hidden = false; $('px').hidden = true; $('sn').textContent = o.name; $('sc').textContent = o.tv; $('star').hidden = !o.known; star();
+  const o = cur; stop(); $('sym').hidden = false; $('tabs').hidden = true; $('px').hidden = true; $('sn').textContent = o.name; $('sc').textContent = o.tv; $('star').hidden = !o.known; star();
   $('onx').href = 'https://x.com/search?f=live&q=' + encodeURIComponent(o.type === 's' || o.type === 'c' ? '$' + o.id.replace(/\D*:/, '') : o.known ? `"${lang.startsWith('zh') ? o.name.replace('/', ' ') : o.en}"` : o.name);
   setSrc($('si'), tv('symbol-info', { symbol: o.tv, width: '100%' }));
   setSrc($('ch'), `https://s.tradingview.com/widgetembed/?symbol=${encodeURIComponent(o.tv)}&interval=60&theme=${dark() ? 'dark' : 'light'}&style=1&locale=${tvLoc()}&hidesidetoolbar=1&symboledit=0&saveimage=0&timezone=${encodeURIComponent(Intl.DateTimeFormat().resolvedOptions().timeZone || 'Etc/UTC')}`);
@@ -113,7 +113,7 @@ function panel() {
   if (o.tv.startsWith('BINANCE:')) {
     const p = o.tv.slice(8); $('si').hidden = true; J('https://data-api.binance.vision/api/v3/ticker/24hr?symbol=' + p).then(d => mine() && price(+d.lastPrice, +d.priceChangePercent, 'Binance 24h · ' + now(), 'USDT')).catch(() => { $('si').hidden = false; });
     const c = () => { sock = new WebSocket('wss://data-stream.binance.vision/ws/' + p.toLowerCase() + '@ticker'); sock.onmessage = e => { const d = JSON.parse(e.data); if (mine() && d.c) price(+d.c, +d.P, 'Binance 24h · ' + now(), 'USDT'); }; sock.onclose = () => setTimeout(() => mine() && c(), 5000); }; try { c(); } catch { }
-  } else if (o.id === 'XAU' || o.id === 'XAG') { $('si').hidden = false; const f = () => J('https://api.gold-api.com/price/' + o.id).then(d => mine() && price(d.price, null, 'gold-api.com · ' + now(), 'USD/oz')).catch(() => { }); f(); tick = setInterval(f, 15000); }
+  } else if (o.id === 'XAU' || o.id === 'XAG') { $('si').hidden = false; let h0 = 0; J('data/px.json').then(h => { const a = h[o.id] || [], s = Date.now() / 1000, q = a.find(p => s - p[0] < 86400); if (q && s - q[0] > 79200) h0 = q[1]; }).catch(() => { }); const f = () => J('https://api.gold-api.com/price/' + o.id).then(d => mine() && price(d.price, h0 ? (d.price / h0 - 1) * 100 : null, 'gold-api.com' + (h0 ? ' 24h' : '') + ' · ' + now(), 'USD/oz')).catch(() => { }); f(); tick = setInterval(f, 15000); }
   else { $('si').hidden = false; if (o.type === 't') lists().then(([, B]) => { const r = B.find(z => z[0] === o.id); if (r && mine() && +r[3]) { const c = +r[3], g = parseFloat(r[4]); const y = String(r[5]); price(c, g / (c - g) * 100, `${T.close} · ${r[2]} · ${+y.slice(0, -4) + 1911}/${y.slice(-4, -2)}/${y.slice(-2)}`, 'TWD'); } }); }
 }
 const star = () => { const on = cur && watch.includes(cur.id); $('star').setAttribute('aria-pressed', on); $('star').textContent = on ? '★' : '☆'; $('star').setAttribute('aria-label', T.watch); };

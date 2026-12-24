@@ -95,10 +95,15 @@ async function lists() {   // 可搜尋的股票名單（美股、台股），�
   if (tw.length) writeFileSync('dist/data/tw.json', JSON.stringify(tw));
   for (const f of ['us', 'tw']) if (!String(health[f === 'us' ? 'us' : 'twse_list']).startsWith('ok') && SITE) try { writeFileSync(`dist/data/${f}.json`, JSON.stringify(JSON.parse(await get(`${SITE}/data/${f}.json`)))); } catch { }
 }
+async function metals() {   // 黃金、白銀現貨報價，留 48 小時走勢給網站和手機小工具
+  let h = {}; if (SITE) try { h = JSON.parse(await get(`${SITE}/data/px.json?v=${now}`)); } catch { }
+  for (const s of ['XAU', 'XAG']) { const d = JSON.parse(await get('https://api.gold-api.com/price/' + s)); if (d.price > 0) h[s] = [...(h[s] || []).filter(p => now - p[0] < 172800), [now, +d.price.toFixed(3)]]; }
+  mkdirSync('dist/data', { recursive: true }); writeFileSync('dist/data/px.json', JSON.stringify(h)); return h.XAU.length;
+}
 async function main() {
   let old = { items: [] };
   if (SITE) { const r = await fetch(`${SITE}/data/news.json?v=${now}`, { signal: AbortSignal.timeout(30000) }).catch(e => { throw new Error('讀不到上一版資料，先不更新：' + e.message); }); if (r.ok) old = await r.json(); else if (r.status !== 404) throw new Error('上一版資料 HTTP ' + r.status); }
-  const q = [...FEEDS]; await Promise.all([gdelt().then(n => health.gdelt = 'ok ' + n), mastodon().then(n => health.mastodon = 'ok ' + n).catch(e => health.mastodon = String(e.message)), twse().then(n => health.twse = 'ok ' + n).catch(e => health.twse = String(e.message)), lists(),
+  const q = [...FEEDS]; await Promise.all([gdelt().then(n => health.gdelt = 'ok ' + n), mastodon().then(n => health.mastodon = 'ok ' + n).catch(e => health.mastodon = String(e.message)), twse().then(n => health.twse = 'ok ' + n).catch(e => health.twse = String(e.message)), lists(), metals().then(n => health.metals = 'ok ' + n).catch(e => health.metals = String(e.message)),
   ...Array.from({ length: 10 }, async () => { let f; while ((f = q.shift())) try { health[f.key] = 'ok ' + await feed(f); } catch (e) { health[f.key] = String(e.cause?.code || e.message || e).slice(0, 80); } })]);
   const M = new Map(old.items.filter(x => now - x.p <= KEEP).map(x => [x.i, x])), seen = new Set([...M.values()].map(x => x.d + '|' + x.t)); let fresh = 0;
   for (const x of out) { const k = x.d + '|' + x.t; if (M.has(x.i) || seen.has(k)) continue; seen.add(k); M.set(x.i, x); fresh++; }
